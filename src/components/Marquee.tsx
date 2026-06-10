@@ -95,15 +95,15 @@ export function Marquee({
         className,
       ].join(' ')}
     >
-      <div className={`${trackClass} py-5`}>
+      <div className={`${trackClass} py-4`}>
         {[0, 1].map((dup) => (
           <div
             key={dup}
-            className="flex shrink-0 items-center gap-10 pr-10 text-[0.78rem] font-bold uppercase leading-none tracking-[0.32em]"
+            className="flex shrink-0 items-center gap-10 pr-10 text-[0.78rem] font-bold uppercase leading-tight tracking-[0.32em]"
           >
             {items.map((item, idx) => (
               <div key={`${dup}-${idx}`} className="flex shrink-0 items-center gap-10">
-                <span className="whitespace-nowrap py-0.5">{item}</span>
+                <span className="whitespace-nowrap">{item}</span>
                 <StarConcho
                   className={`h-3.5 w-3.5 shrink-0 ${isBand ? 'text-ink/70' : 'text-brass-300/70'}`}
                 />
