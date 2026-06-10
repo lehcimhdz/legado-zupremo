@@ -1,5 +1,7 @@
 import { Mail, MapPin } from 'lucide-react';
 import { SocialBar } from '@/components/SocialBar';
+import { Marquee } from '@/components/Marquee';
+import { StarConcho } from '@/components/Ornament';
 import { band, whatsappUrl } from '@/data/band';
 
 const QUICK_LINKS = [
@@ -15,12 +17,28 @@ export function Footer() {
   const wa = whatsappUrl('Hola Legado Zupremo, los contacto por una posible fecha.');
 
   return (
-    <footer className="relative overflow-hidden border-t border-brass/15 bg-ink-900 px-6 pb-10 pt-16">
+    <footer className="relative overflow-hidden border-t border-brass/20 bg-ink-900">
+      {/* Mega marquee de fondo decorativo */}
+      <Marquee
+        items={['LEGADO ZUPREMO', '★', 'NORTEÑO', '★', 'TULTITLÁN', '★']}
+        variant="mega"
+        speed="slow"
+        className="-mt-10 select-none"
+      />
+
       <div aria-hidden="true" className="grain-overlay pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto max-w-6xl">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass-300/60 to-transparent"
+      />
+
+      <div className="relative mx-auto max-w-6xl px-6 pb-10 pt-4 sm:pt-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.1fr]">
           <div>
-            <p className="font-display text-3xl tracking-wide text-brass-300">{band.name}</p>
+            <div className="flex items-center gap-2">
+              <StarConcho className="h-5 w-5 text-brass-300" />
+              <p className="font-display text-3xl tracking-wide text-brass-300">{band.name}</p>
+            </div>
             <p className="mt-2 max-w-sm text-sm text-bone-200/70">
               Norteño desde {band.originShort}. Tocamos para la raza.
             </p>
@@ -36,8 +54,9 @@ export function Footer() {
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
-                    className="text-sm text-bone-200/80 transition hover:text-brass-300"
+                    className="group inline-flex items-center gap-2 text-sm text-bone-200/80 transition hover:text-brass-300"
                   >
+                    <span className="h-px w-3 bg-brass-300/40 transition-all duration-300 group-hover:w-6 group-hover:bg-brass-300" />
                     {link.label}
                   </a>
                 </li>

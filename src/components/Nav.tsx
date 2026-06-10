@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { StarConcho } from '@/components/Ornament';
 import { band } from '@/data/band';
 
 type NavLink = { id: string; label: string };
@@ -65,10 +67,10 @@ export function Nav() {
 
       <header
         className={[
-          'fixed inset-x-0 top-0 z-40 transition-all duration-300',
+          'fixed inset-x-0 top-0 z-40 transition-all duration-500',
           scrolled
-            ? 'border-b border-brass/15 bg-ink/85 backdrop-blur'
-            : 'border-b border-transparent bg-transparent',
+            ? 'border-b border-brass/20 bg-ink/85 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.8)] backdrop-blur-md'
+            : 'border-b border-transparent bg-gradient-to-b from-ink/40 to-transparent backdrop-blur-[2px]',
         ].join(' ')}
       >
         <nav
@@ -77,31 +79,42 @@ export function Nav() {
         >
           <a
             href="#inicio"
-            className="font-display text-2xl leading-none tracking-wide text-bone transition hover:text-brass-300"
+            className="group inline-flex items-center gap-2 font-display text-2xl leading-none tracking-wide text-bone transition hover:text-brass-300"
           >
-            {band.name}
+            <StarConcho className="h-5 w-5 text-brass-300 transition-transform duration-700 group-hover:rotate-180" />
+            <span>{band.name}</span>
           </a>
 
-          <ul className="hidden items-center gap-8 md:flex">
-            {LINKS.map((link) => (
-              <li key={link.id}>
-                <a
-                  href={`#${link.id}`}
-                  aria-current={active === link.id ? 'true' : undefined}
-                  className={[
-                    'text-xs font-semibold uppercase tracking-[0.25em] transition',
-                    active === link.id ? 'text-brass-300' : 'text-bone-200/80 hover:text-bone',
-                  ].join(' ')}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+          <ul className="hidden items-center gap-1 md:flex">
+            {LINKS.map((link) => {
+              const isActive = active === link.id;
+              return (
+                <li key={link.id} className="relative">
+                  <a
+                    href={`#${link.id}`}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={[
+                      'relative inline-flex items-center px-4 py-2 text-xs font-semibold uppercase tracking-[0.25em] transition',
+                      isActive ? 'text-brass-300' : 'text-bone-200/80 hover:text-bone',
+                    ].join(' ')}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-underline"
+                        className="absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-gradient-to-r from-brass-600 via-brass-300 to-brass-600 shadow-[0_0_12px_rgba(228,196,119,0.7)]"
+                        transition={{ type: 'spring', stiffness: 320, damping: 30 }}
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <a
             href="#booking"
-            className="hidden rounded-full bg-brass px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-brass-300 md:inline-flex"
+            className="shine-button ring-brass hidden rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-ink shadow-[0_8px_24px_-10px_rgba(228,196,119,0.7)] transition hover:shadow-[0_12px_30px_-10px_rgba(228,196,119,0.9)] md:inline-flex"
           >
             Contrátanos
           </a>
@@ -112,7 +125,7 @@ export function Nav() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 text-bone transition hover:border-brass md:hidden"
+            className="ring-brass flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 text-bone transition hover:border-brass hover:bg-brass/10 md:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -128,6 +141,10 @@ export function Nav() {
           id="mobile-nav"
           className="fixed inset-0 z-30 flex flex-col bg-ink/95 px-6 pb-12 pt-24 backdrop-blur md:hidden"
         >
+          <div
+            aria-hidden="true"
+            className="halftone-bg pointer-events-none absolute inset-0 -z-10 opacity-30"
+          />
           <ul className="flex flex-col gap-2">
             {LINKS.map((link) => (
               <li key={link.id}>
@@ -151,7 +168,7 @@ export function Nav() {
           <a
             href="#booking"
             onClick={closeAnd('booking')}
-            className="mt-8 inline-flex items-center justify-center rounded-full bg-brass px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-brass-300"
+            className="shine-button mt-8 inline-flex items-center justify-center rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_10px_30px_-10px_rgba(228,196,119,0.7)]"
           >
             Solicitar fecha
           </a>

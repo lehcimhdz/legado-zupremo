@@ -16,6 +16,13 @@
     html {
       scroll-behavior: auto;
     }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
   }
 
   html,
@@ -54,7 +61,6 @@
     color: #0a0a0a;
   }
 
-  /* Skip-to-content link visible only when focused */
   .skip-link {
     position: absolute;
     left: 1rem;
@@ -92,5 +98,107 @@
     opacity: 0.06;
     pointer-events: none;
     mix-blend-mode: overlay;
+  }
+
+  .scanlines::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: theme('backgroundImage.scanlines');
+    opacity: 0.18;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+
+  .halftone-bg {
+    background-image: theme('backgroundImage.halftone');
+    background-size: theme('backgroundSize.halftone');
+  }
+
+  .dot-grid-bg {
+    background-image: theme('backgroundImage.dot-grid');
+    background-size: theme('backgroundSize.dot-grid');
+  }
+
+  /* Texto perfilado (outline) para mega títulos */
+  .text-outline {
+    -webkit-text-stroke: 1px rgba(228, 196, 119, 0.65);
+    color: transparent;
+  }
+
+  /* Sombrita dorada suave para títulos grandes */
+  .text-brass-glow {
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.6),
+      0 8px 30px rgba(200, 155, 60, 0.35);
+  }
+
+  /* Marquee track con duplicación */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee-track-slow {
+    display: flex;
+    width: max-content;
+    animation: marquee 60s linear infinite;
+  }
+  .marquee-track-rev {
+    display: flex;
+    width: max-content;
+    animation: marquee-rev 36s linear infinite;
+  }
+  .marquee-track:hover,
+  .marquee-track-slow:hover,
+  .marquee-track-rev:hover {
+    animation-play-state: paused;
+  }
+
+  /* Shine para botones — overlay diagonal animado */
+  .shine-button {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      transparent 35%,
+      rgba(255, 255, 255, 0.45) 50%,
+      transparent 65%,
+      transparent 100%
+    );
+    transform: translateX(-130%) skewX(-18deg);
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  .shine-button:hover::after,
+  .shine-button:focus-visible::after {
+    transform: translateX(130%) skewX(-18deg);
+  }
+
+  /* Tilt sutil al pasar el mouse — sin librería */
+  .hover-tilt {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s ease;
+    transform-style: preserve-3d;
+  }
+  .hover-tilt:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+
+  /* Outline dorado animado en focus */
+  .ring-brass:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px #0a0a0a,
+      0 0 0 4px rgba(228, 196, 119, 0.8);
   }
 }

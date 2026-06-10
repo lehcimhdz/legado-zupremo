@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
-import { Check, Copy, Mail, MapPin } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Check, Copy, Mail, MapPin, Send } from 'lucide-react';
 import { YoutubeIcon } from '@/components/icons';
+import { CornerOrnament, RibbonLine, StarConcho } from '@/components/Ornament';
 import { band, whatsappUrl } from '@/data/band';
 import { buildMailto, type FormState } from '@/lib/mailto';
 
@@ -18,6 +20,7 @@ export function Booking() {
   const [form, setForm] = useState<FormState>(empty);
   const [sent, setSent] = useState(false);
   const [copied, setCopied] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const update =
     (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -40,7 +43,7 @@ export function Booking() {
   };
 
   const inputClasses =
-    'block w-full rounded-md border border-brass/30 bg-ink/70 px-3 py-2 text-sm text-bone placeholder:text-bone-200/40 focus:border-brass-300 focus:outline-none focus:ring-2 focus:ring-brass-300/40';
+    'peer block w-full rounded-md border border-brass/30 bg-ink/70 px-3 py-2.5 text-sm text-bone placeholder:text-bone-200/40 transition focus:border-brass-300 focus:outline-none focus:ring-2 focus:ring-brass-300/40';
 
   const wa = whatsappUrl(`Hola Legado Zupremo, los contacto por una posible fecha.`);
 
@@ -51,15 +54,34 @@ export function Booking() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(184,92,31,0.12),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(184,92,31,0.14),transparent_55%)]"
       />
+      <div aria-hidden="true" className="grain-overlay pointer-events-none absolute inset-0" />
+      <div
+        aria-hidden="true"
+        className="halftone-bg pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_50%,#000_30%,transparent_90%)]"
+      />
+
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
             Contrataciones
           </p>
-          <h2 className="mt-3 font-display text-4xl tracking-wide text-bone sm:text-5xl md:text-6xl">
-            Llévate al grupo a tu evento
+          <div className="mt-3 flex items-center justify-center gap-3 text-brass-300/70">
+            <RibbonLine className="h-2 w-16" />
+            <StarConcho
+              className={`h-5 w-5 ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
+            />
+            <RibbonLine className="h-2 w-16" />
+          </div>
+          <h2
+            aria-label="Llévate al grupo a tu evento"
+            className="mt-4 font-display text-4xl tracking-wide text-bone sm:text-5xl md:text-6xl"
+          >
+            Llévate al grupo
+            <span className="block bg-gradient-to-r from-brass-200 to-brass-500 bg-clip-text text-transparent">
+              a tu evento
+            </span>
           </h2>
           <p className="mt-4 text-pretty text-bone-200/80">
             Cuéntanos los detalles. Respondemos personalmente y armamos una propuesta a la medida.
@@ -67,7 +89,19 @@ export function Booking() {
         </div>
 
         <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-12">
-          <aside className="rounded-2xl border border-brass/15 bg-leather-800/70 p-6 sm:p-8">
+          {/* Canales directos */}
+          <motion.aside
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6 }}
+            className="relative overflow-hidden rounded-2xl border border-brass/25 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-6 shadow-deep sm:p-8"
+          >
+            <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
+            <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
+            <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
+            <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
+
             <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
               Canales directos
             </p>
@@ -86,11 +120,15 @@ export function Booking() {
                     href={wa}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink"
+                    className="group ring-brass flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
                   >
-                    <WhatsAppIcon className="h-5 w-5 text-[#25D366]" />
+                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] transition group-hover:bg-[#25D366]/25">
+                      <WhatsAppIcon className="h-4 w-4" />
+                    </span>
                     <span className="flex-1">WhatsApp directo</span>
-                    <span className="text-xs text-bone-200/60">Abrir</span>
+                    <span className="text-xs text-bone-200/60 transition group-hover:text-brass-300">
+                      Abrir →
+                    </span>
                   </a>
                 </li>
               )}
@@ -98,16 +136,21 @@ export function Booking() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="flex w-full items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-left text-sm text-bone transition hover:border-brass-300 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brass-300"
+                  className="group ring-brass flex w-full items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-left text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
                 >
-                  <Mail className="h-5 w-5 text-brass-300" aria-hidden="true" />
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brass-300/15 text-brass-300 transition group-hover:bg-brass-300/25">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   <span className="flex-1 font-mono text-xs sm:text-sm">{band.bookingEmail}</span>
                   {copied ? (
                     <span className="flex items-center gap-1 text-xs font-semibold text-brass-300">
                       <Check className="h-3 w-3" aria-hidden="true" /> copiado
                     </span>
                   ) : (
-                    <Copy className="h-4 w-4 text-bone-200/60" aria-label="Copiar correo" />
+                    <Copy
+                      className="h-4 w-4 text-bone-200/60 transition group-hover:text-brass-300"
+                      aria-label="Copiar correo"
+                    />
                   )}
                 </button>
               </li>
@@ -116,24 +159,41 @@ export function Booking() {
                   href={band.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink"
+                  className="group ring-brass flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
                 >
-                  <YoutubeIcon className="h-5 w-5 text-bone" />
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-bone/10 text-bone transition group-hover:bg-bone/20">
+                    <YoutubeIcon className="h-4 w-4" />
+                  </span>
                   <span className="flex-1">YouTube · @LegadoZupremo</span>
-                  <span className="text-xs text-bone-200/60">Visitar</span>
+                  <span className="text-xs text-bone-200/60 transition group-hover:text-brass-300">
+                    Visitar →
+                  </span>
                 </a>
               </li>
             </ul>
 
             <div className="mt-6 flex items-center gap-2 rounded-lg border border-brass/15 bg-ink/40 px-3 py-2 text-xs text-bone-200/70">
-              <MapPin className="h-4 w-4 text-brass-300" aria-hidden="true" />
-              Basados en {band.originShort}. Disponibles para fechas en el centro del país.
+              <MapPin className="h-4 w-4 flex-none text-brass-300" aria-hidden="true" />
+              <span>
+                Basados en {band.originShort}. Disponibles para fechas en el centro del país.
+              </span>
             </div>
-          </aside>
+          </motion.aside>
 
+          {/* Form o confirmación */}
           {sent ? (
-            <div className="flex flex-col items-start justify-center rounded-2xl border border-brass/20 bg-leather-800/70 p-8 sm:p-10">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brass/40 bg-ink/60 text-brass-300">
+            <motion.div
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
+              animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5 }}
+              className="relative flex flex-col items-start justify-center overflow-hidden rounded-2xl border border-brass/30 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-8 shadow-deep sm:p-10"
+            >
+              <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
+
+              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brass/40 bg-ink/60 text-brass-300 shadow-brass-glow">
                 <Check className="h-6 w-6" aria-hidden="true" />
               </span>
               <h3 className="mt-4 font-display text-3xl tracking-wide text-bone">
@@ -155,16 +215,25 @@ export function Booking() {
                   setForm(empty);
                   setSent(false);
                 }}
-                className="mt-6 inline-flex items-center gap-2 rounded-full border border-brass/40 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-bone transition hover:border-brass-300 hover:bg-brass/10"
+                className="ring-brass mt-6 inline-flex items-center gap-2 rounded-full border border-brass/40 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-bone transition hover:border-brass-300 hover:bg-brass/10"
               >
                 Enviar otro mensaje
               </button>
-            </div>
+            </motion.div>
           ) : (
-            <form
+            <motion.form
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
               onSubmit={onSubmit}
-              className="rounded-2xl border border-brass/15 bg-leather-800/70 p-6 sm:p-8"
+              className="relative overflow-hidden rounded-2xl border border-brass/25 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-6 shadow-deep sm:p-8"
             >
+              <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
+              <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
+
               <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
                 Formulario
               </p>
@@ -239,13 +308,16 @@ export function Booking() {
                 </label>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-brass px-7 py-3 text-sm font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-brass-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass-300 sm:col-span-2"
+                  className="shine-button ring-brass group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-7 py-3 text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_12px_30px_-10px_rgba(228,196,119,0.7)] transition hover:shadow-[0_18px_40px_-12px_rgba(228,196,119,0.9)] sm:col-span-2"
                 >
-                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <Send
+                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                   Enviar correo
                 </button>
               </div>
-            </form>
+            </motion.form>
           )}
         </div>
       </div>
