@@ -7,6 +7,8 @@ Landing/promo del grupo **Legado Zupremo** — norteño desde Tultitlán, Estado
 
 > Vite + React 19 + TypeScript + Tailwind CSS, desplegada en Netlify.
 
+**Secciones:** Hero con stats strip · La banda (timeline) · Repertorio · Videos (lite-YouTube facade) · Eventos · Booking (formulario + canales directos) · Footer. Nav sticky con scroll-spy y mobile drawer. Botón flotante de WhatsApp.
+
 ---
 
 ## Desarrollo local
@@ -56,25 +58,26 @@ src/
 
 ## Configuración por entorno
 
-Las URLs y el correo de booking pueden sobreescribirse con variables `VITE_*` (definidas en `.env`, en Netlify, o como variables de CI):
+Las URLs, el correo de booking y el número de WhatsApp pueden sobreescribirse con variables `VITE_*` (definidas en `.env`, en Netlify, o como variables de CI):
 
-| Variable             | Default                                  | Para qué                       |
-| -------------------- | ---------------------------------------- | ------------------------------ |
-| `VITE_SITE_URL`      | `https://legadozupremo.netlify.app`      | Canonical URL y JSON-LD.       |
-| `VITE_FACEBOOK_URL`  | `https://www.facebook.com/legadozupremo` | Enlace del SocialBar y schema. |
-| `VITE_YOUTUBE_URL`   | `https://www.youtube.com/@LegadoZupremo` | CTA del Hero, footer, schema.  |
-| `VITE_BOOKING_EMAIL` | `contacto@legadozupremo.mx`              | Destinatario del formulario.   |
+| Variable               | Default                                  | Para qué                                                                                        |
+| ---------------------- | ---------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `VITE_SITE_URL`        | `https://legadozupremo.netlify.app`      | Canonical URL y JSON-LD.                                                                        |
+| `VITE_FACEBOOK_URL`    | `https://www.facebook.com/legadozupremo` | Enlace del SocialBar y schema.                                                                  |
+| `VITE_YOUTUBE_URL`     | `https://www.youtube.com/@LegadoZupremo` | CTA del Hero, footer, schema.                                                                   |
+| `VITE_BOOKING_EMAIL`   | `contacto@legadozupremo.mx`              | Destinatario del formulario.                                                                    |
+| `VITE_WHATSAPP_NUMBER` | _(sin valor)_                            | Número con código país, solo dígitos. Habilita el FAB y los CTAs de WhatsApp en Booking/Footer. |
 
 ---
 
-## Reemplazar imágenes placeholder
+## Imágenes pendientes
 
-- **Hero**: la sección no usa una foto hoy (background degradado). Si quieres una foto, coloca `public/hero.jpg` y referénciala desde `src/components/Hero.tsx` con `<img>` absolutamente posicionado detrás del contenido, con `aria-hidden="true"` y `loading="eager"`.
-- **Bio**: el bloque cuadrado de la izquierda es un placeholder con las iniciales. Para usar foto real:
-  1. Coloca el archivo en `public/bio.jpg` (idealmente WebP/AVIF, ~800×1000).
-  2. En `src/components/Bio.tsx`, reemplaza el `div` con fondo degradado por `<img src="/bio.jpg" alt="…" className="absolute inset-0 h-full w-full object-cover" />`.
+El sitio funciona hoy sin fotos reales (gradiente + grano en Hero, timeline en Bio). Para subirlo otro escalón en cuanto haya fotos:
+
+- **Hero**: para usar una foto detrás del título, coloca `public/hero.jpg` (idealmente 1920×1080, WebP) y agrega un `<img>` `aria-hidden="true"` `loading="eager"` dentro del `<section id="inicio">` antes del contenido, posicionado `absolute inset-0 -z-20 h-full w-full object-cover opacity-40`.
 - **Open Graph**: `public/og-image.png` debe ser 1200×630. Hoy no está incluido; agrégalo para que las previews en redes funcionen.
 - **Favicon**: `public/favicon.svg` viene del scaffold; reemplázalo cuando haya logo definitivo.
+- **Galería de eventos** (futuro): no hay sección hoy. Si quieres una, lo más limpio es una nueva `<GallerySection>` con grid de WebP de eventos pasados.
 
 ---
 
@@ -132,12 +135,15 @@ El sitio está pensado para Netlify. La configuración de build está en `netlif
 
 ### Variables de entorno en Netlify
 
-Si compras dominio o cambias el correo:
+Setea en _Site settings → Environment variables_ las que necesites. Mínimo recomendado para producción:
 
 ```
-VITE_SITE_URL       = https://legadozupremo.mx
-VITE_BOOKING_EMAIL  = booking@legadozupremo.mx
+VITE_SITE_URL          = https://legadozupremo.mx
+VITE_BOOKING_EMAIL     = booking@legadozupremo.mx
+VITE_WHATSAPP_NUMBER   = 521XXXXXXXXXX   # solo dígitos, con código país
 ```
+
+Sin `VITE_WHATSAPP_NUMBER` el botón flotante y el CTA de WhatsApp en Booking/Footer no se renderizan (evita enlaces muertos).
 
 ---
 
