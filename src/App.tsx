@@ -6,6 +6,7 @@ import { VideosSection } from '@/components/VideosSection';
 import { EventsPlaceholder } from '@/components/EventsPlaceholder';
 import { Booking } from '@/components/Booking';
 import { Footer } from '@/components/Footer';
+import { WhatsAppFab } from '@/components/WhatsAppFab';
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Booking />
       </main>
       <Footer />
+      <WhatsAppFab />
     </div>
   );
 }
