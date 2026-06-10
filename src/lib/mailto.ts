@@ -9,7 +9,7 @@ export type FormState = {
 };
 
 export function buildMailto({ name, event, date, city, message }: FormState): string {
-  const subject = `Booking — ${event || 'consulta'} (${date || 'fecha por confirmar'})`;
+  const subject = `Contratación — ${event || 'consulta'} (${date || 'fecha por confirmar'})`;
   const body = [
     `Nombre: ${name}`,
     `Tipo de evento: ${event}`,

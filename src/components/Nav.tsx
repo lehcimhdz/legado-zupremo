@@ -103,7 +103,7 @@ export function Nav() {
             href="#booking"
             className="hidden rounded-full bg-brass px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-brass-300 md:inline-flex"
           >
-            Booking
+            Contrátanos
           </a>
 
           <button
@@ -153,7 +153,7 @@ export function Nav() {
             onClick={closeAnd('booking')}
             className="mt-8 inline-flex items-center justify-center rounded-full bg-brass px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-brass-300"
           >
-            Solicitar booking
+            Solicitar fecha
           </a>
         </div>
       )}

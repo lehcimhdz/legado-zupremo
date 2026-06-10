@@ -4,11 +4,10 @@ import { Hero } from '@/components/Hero';
 import { band } from '@/data/band';
 
 describe('Hero', () => {
-  it('renders band name as heading and includes origin + founding year', () => {
+  it('renders band name as heading and includes origin', () => {
     render(<Hero />);
     expect(screen.getByRole('heading', { level: 1, name: band.name })).toBeInTheDocument();
     expect(screen.getAllByText(/Tultitlán/).length).toBeGreaterThan(0);
-    expect(screen.getByText(new RegExp(String(band.foundingYear)))).toBeInTheDocument();
   });
 
   it('exposes a "Ver videos" CTA that points to the videos anchor', () => {
@@ -25,9 +24,9 @@ describe('Hero', () => {
     expect(yt).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
-  it('renders a stats strip with years and origin', () => {
+  it('renders a stats strip with origin and genre', () => {
     render(<Hero />);
-    expect(screen.getAllByText(/años en escena/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/Estado de México/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Huapango/i).length).toBeGreaterThan(0);
   });
 });

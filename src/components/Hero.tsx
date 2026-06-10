@@ -2,23 +2,17 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Play } from 'lucide-react';
 import { YoutubeIcon } from '@/components/icons';
 import { band } from '@/data/band';
-import { videos } from '@/data/videos';
-
-function yearsActive(foundingYear: number): number {
-  return Math.max(0, new Date().getFullYear() - foundingYear);
-}
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const initial = prefersReducedMotion ? false : { opacity: 0, y: 24 };
   const animate = prefersReducedMotion ? undefined : { opacity: 1, y: 0 };
-  const years = yearsActive(band.foundingYear);
 
   const stats: Array<{ value: string; label: string }> = [
-    { value: `${years}+`, label: 'años en escena' },
     { value: 'Tultitlán', label: 'Estado de México' },
-    { value: 'Norteño', label: '+ Huapango' },
-    { value: `${videos.length}`, label: 'videos en YouTube' },
+    { value: 'Norteño', label: 'Bajo sexto y acordeón' },
+    { value: 'Huapango', label: 'Y popurrís de los grandes' },
+    { value: 'En vivo', label: 'Plazas, salones y fiestas' },
   ];
 
   return (
@@ -67,8 +61,8 @@ export function Hero() {
           transition={{ duration: 0.7, delay: 0.15 }}
           className="mt-6 max-w-2xl text-pretty text-base text-bone-200 sm:text-lg md:text-xl"
         >
-          Desde {band.foundingYear} tocando para la raza. Norteño, huapango y popurrís —con el sabor
-          del bajo sexto y el acordeón bien plantados.
+          Tocamos para la raza. Norteño, huapango y popurrís —con el sabor del bajo sexto y el
+          acordeón bien plantados.
         </motion.p>
 
         <motion.div

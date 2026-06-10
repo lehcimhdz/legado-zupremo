@@ -9,7 +9,6 @@ describe('seo / MusicGroup schema', () => {
     expect(schema['@type']).toBe('MusicGroup');
     expect(schema.name).toBe(band.name);
     expect(schema.genre).toBe('Norteño');
-    expect(schema.foundingDate).toBe('1999-11-25');
     expect(schema.foundingLocation).toEqual({
       '@type': 'Place',
       name: band.origin,

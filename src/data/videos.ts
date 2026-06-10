@@ -26,7 +26,7 @@ export const videos: Video[] = [
   },
   {
     id: 'EQY0n1_qJr8',
-    title: 'Una vez más (LIVE)',
+    title: 'Una vez más (en vivo)',
     durationLabel: '2:48',
     views: 79,
     uploadedLabel: 'hace 6 meses',

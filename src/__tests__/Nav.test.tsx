@@ -13,10 +13,10 @@ describe('Nav', () => {
     }
   });
 
-  it('exposes a primary Booking CTA in the nav', () => {
+  it('exposes a primary booking CTA in the nav', () => {
     render(<Nav />);
-    const bookingCtas = screen.getAllByRole('link', { name: /^booking$/i });
-    expect(bookingCtas.some((el) => el.getAttribute('href') === '#booking')).toBe(true);
+    const ctas = screen.getAllByRole('link', { name: /contrátanos/i });
+    expect(ctas.some((el) => el.getAttribute('href') === '#booking')).toBe(true);
   });
 
   it('exposes a skip-to-content link as the first focusable element', () => {

@@ -22,7 +22,7 @@ export function Footer() {
           <div>
             <p className="font-display text-3xl tracking-wide text-brass-300">{band.name}</p>
             <p className="mt-2 max-w-sm text-sm text-bone-200/70">
-              Norteño desde {band.originShort}. Tocando para la raza desde {band.foundingYear}.
+              Norteño desde {band.originShort}. Tocamos para la raza.
             </p>
             <SocialBar className="mt-6" size="sm" />
           </div>

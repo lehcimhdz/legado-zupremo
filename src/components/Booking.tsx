@@ -55,7 +55,9 @@ export function Booking() {
       />
       <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">Booking</p>
+          <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
+            Contrataciones
+          </p>
           <h2 className="mt-3 font-display text-4xl tracking-wide text-bone sm:text-5xl md:text-6xl">
             Llévate al grupo a tu evento
           </h2>

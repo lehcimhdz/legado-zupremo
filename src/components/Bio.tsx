@@ -1,28 +1,28 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { band } from '@/data/band';
 
-type Milestone = { year: string; title: string; body: string };
+type Pillar = { kicker: string; title: string; body: string };
 
-const MILESTONES: Milestone[] = [
+const PILLARS: Pillar[] = [
   {
-    year: '1999',
-    title: 'Se funda el grupo',
-    body: '25 de noviembre, en Tultitlán de Mariano Escobedo, Estado de México.',
+    kicker: 'Raíz',
+    title: 'Norteño de verdad',
+    body: 'Bajo sexto y acordeón al frente. El sello que la gente reconoce desde los primeros acordes.',
   },
   {
-    year: '2000s',
-    title: 'Plazas y fiestas patronales',
-    body: 'Rodaje constante en el centro del país, construyendo repertorio y oficio.',
+    kicker: 'Repertorio',
+    title: 'Para todo público',
+    body: 'Norteño clásico, huapango bien plantado y popurrís de los grandes. Acomodamos según la ocasión.',
   },
   {
-    year: '2010s',
-    title: 'Repertorio consolidado',
-    body: 'Norteño, huapango y popurrís bien plantados. La banda que la raza ya reconoce.',
+    kicker: 'Oficio',
+    title: 'Rodaje en escena',
+    body: 'Plazas, salones y fiestas patronales del centro del país. La banda que la raza ya reconoce.',
   },
   {
-    year: '2024',
-    title: 'Llegada digital',
-    body: 'Canal de YouTube activo con los primeros videos —incluido el texanito en huapango—.',
+    kicker: 'Compromiso',
+    title: 'Tocamos para tu evento',
+    body: 'No al revés. Respeto al horario, al público y a la fiesta. Música de verdad, sin atajos.',
   },
 ];
 
@@ -63,36 +63,33 @@ export function Bio() {
               <dd className="mt-1 text-sm text-bone">{band.originShort}</dd>
             </div>
             <div className="rounded-lg border border-brass/20 bg-ink/60 px-4 py-3">
-              <dt className="text-[10px] uppercase tracking-[0.25em] text-brass-300">Desde</dt>
-              <dd className="mt-1 text-sm text-bone">25 nov {band.foundingYear}</dd>
+              <dt className="text-[10px] uppercase tracking-[0.25em] text-brass-300">Género</dt>
+              <dd className="mt-1 text-sm text-bone">Norteño y huapango</dd>
             </div>
           </dl>
         </motion.div>
 
-        <motion.ol
+        <motion.ul
           initial={initial}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7, delay: 0.1 }}
-          className="relative order-1 ml-2 border-l-2 border-brass/25 pl-8 md:order-2 md:mt-16"
-          aria-label="Línea de tiempo del grupo"
+          className="order-1 grid gap-4 sm:grid-cols-2 md:order-2 md:mt-16"
+          aria-label="Sello del grupo"
         >
-          {MILESTONES.map((m, i) => (
-            <li key={m.year} className={i === 0 ? '' : 'mt-10'}>
-              <span
-                aria-hidden="true"
-                className="absolute -left-[11px] mt-1.5 flex h-5 w-5 items-center justify-center rounded-full border border-brass/40 bg-ink"
-              >
-                <span className="h-2 w-2 rounded-full bg-brass-300" />
-              </span>
-              <p className="font-display text-3xl leading-none tracking-wide text-brass-300">
-                {m.year}
+          {PILLARS.map((p) => (
+            <li
+              key={p.title}
+              className="rounded-2xl border border-brass/15 bg-ink/50 p-5 transition hover:border-brass/40"
+            >
+              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-brass-300">
+                {p.kicker}
               </p>
-              <p className="mt-2 font-semibold text-bone">{m.title}</p>
-              <p className="mt-1 text-sm text-bone-200/75">{m.body}</p>
+              <p className="mt-3 font-display text-2xl tracking-wide text-bone">{p.title}</p>
+              <p className="mt-2 text-sm text-bone-200/75">{p.body}</p>
             </li>
           ))}
-        </motion.ol>
+        </motion.ul>
       </div>
     </section>
   );

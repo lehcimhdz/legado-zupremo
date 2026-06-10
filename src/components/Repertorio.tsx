@@ -30,7 +30,7 @@ const CARDS: Card[] = [
     icon: Mic2,
     title: 'Sesiones en vivo',
     description:
-      'Formato acústico para reuniones íntimas o setup completo para plazas y salones. Tocamos para el evento, no al revés.',
+      'Formato acústico para reuniones íntimas o equipo completo para plazas y salones. Tocamos para el evento, no al revés.',
   },
 ];
 

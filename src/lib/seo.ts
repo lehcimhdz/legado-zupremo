@@ -5,9 +5,9 @@ export const SITE_URL = import.meta.env.VITE_SITE_URL ?? 'https://legadozupremo.
 export const PAGE_TITLE = `${band.name} — Norteño desde Tultitlán`;
 
 export const PAGE_DESCRIPTION =
-  'Legado Zupremo, grupo norteño de Tultitlán, Estado de México. Desde 1999 ' +
-  'tocando huapango, popurrís y norteño en vivo. Escucha en YouTube o ' +
-  'contrata al grupo para tu evento.';
+  'Legado Zupremo, grupo norteño de Tultitlán, Estado de México. ' +
+  'Tocamos huapango, popurrís y norteño en vivo. Escúchanos en YouTube o ' +
+  'contrátanos para tu evento.';
 
 export const OG_IMAGE = `${SITE_URL.replace(/\/$/, '')}/og-image.png`;
 
@@ -16,7 +16,6 @@ export type MusicGroupSchema = {
   '@type': 'MusicGroup';
   name: string;
   genre: string;
-  foundingDate: string;
   foundingLocation: {
     '@type': 'Place';
     name: string;
@@ -31,13 +30,18 @@ export function buildMusicGroupSchema(): MusicGroupSchema {
     '@type': 'MusicGroup',
     name: band.name,
     genre: band.genre,
-    foundingDate: band.foundingDate,
     foundingLocation: {
       '@type': 'Place',
       name: band.origin,
     },
     url: SITE_URL,
-    sameAs: [band.social.youtube, band.social.facebook],
+    sameAs: [
+      band.social.youtube,
+      band.social.facebook,
+      band.social.instagram,
+      band.social.tiktok,
+      band.social.spotify,
+    ].filter((x): x is string => Boolean(x)),
   };
 }
 
