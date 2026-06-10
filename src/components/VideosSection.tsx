@@ -14,7 +14,7 @@ export function VideosSection() {
               Lo último en el canal
             </h2>
             <p className="mt-3 max-w-xl text-bone-200/80">
-              Huapango, popurrís y sesiones en vivo. Da click en cualquiera para verlo en YouTube.
+              Huapango, popurrís y sesiones en vivo. Toca cualquiera para verlo en YouTube.
             </p>
           </div>
           <a
