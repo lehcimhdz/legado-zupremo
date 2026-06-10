@@ -14,6 +14,7 @@ export type BandInfo = {
   description: string[];
   social: SocialLinks;
   bookingEmail: string;
+  whatsappNumber: string | null;
 };
 
 const FACEBOOK_URL = import.meta.env.VITE_FACEBOOK_URL ?? 'https://www.facebook.com/legadozupremo';
@@ -21,6 +22,8 @@ const FACEBOOK_URL = import.meta.env.VITE_FACEBOOK_URL ?? 'https://www.facebook.
 const YOUTUBE_URL = import.meta.env.VITE_YOUTUBE_URL ?? 'https://www.youtube.com/@LegadoZupremo';
 
 const BOOKING_EMAIL = import.meta.env.VITE_BOOKING_EMAIL ?? 'contacto@legadozupremo.mx';
+
+const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
 
 export const band: BandInfo = {
   name: 'Legado Zupremo',
@@ -47,4 +50,10 @@ export const band: BandInfo = {
     youtube: YOUTUBE_URL,
   },
   bookingEmail: BOOKING_EMAIL,
+  whatsappNumber: WHATSAPP_NUMBER || null,
+};
+
+export const whatsappUrl = (message: string): string | null => {
+  if (!band.whatsappNumber) return null;
+  return `https://wa.me/${band.whatsappNumber}?text=${encodeURIComponent(message)}`;
 };
