@@ -1,6 +1,7 @@
 import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
 import { Bio } from '@/components/Bio';
+import { Repertorio } from '@/components/Repertorio';
 import { VideosSection } from '@/components/VideosSection';
 import { EventsPlaceholder } from '@/components/EventsPlaceholder';
 import { Booking } from '@/components/Booking';
@@ -13,6 +14,7 @@ function App() {
       <main className="flex-1">
         <Hero />
         <Bio />
+        <Repertorio />
         <VideosSection />
         <EventsPlaceholder />
         <Booking />

@@ -6,9 +6,7 @@ import { band } from '@/data/band';
 describe('Hero', () => {
   it('renders band name as heading and includes origin + founding year', () => {
     render(<Hero />);
-    expect(
-      screen.getByRole('heading', { level: 1, name: band.name }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: band.name })).toBeInTheDocument();
     expect(screen.getAllByText(/Tultitlán/).length).toBeGreaterThan(0);
     expect(screen.getByText(new RegExp(String(band.foundingYear)))).toBeInTheDocument();
   });
