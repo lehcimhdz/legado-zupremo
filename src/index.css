@@ -33,8 +33,34 @@
   h2,
   h3,
   h4 {
-    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
     letter-spacing: 0.02em;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background-color: #c89b3c;
+    color: #0a0a0a;
+  }
+
+  /* Skip-to-content link visible only when focused */
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -3rem;
+    z-index: 100;
+    border-radius: 0 0 0.5rem 0.5rem;
+    background-color: #e4c477;
+    padding: 0.5rem 1rem;
+    color: #0a0a0a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: top 0.2s ease;
+  }
+  .skip-link:focus {
+    top: 0;
   }
 }
 
@@ -45,5 +71,15 @@
 
   .text-pretty {
     text-wrap: pretty;
+  }
+
+  .grain-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: theme('backgroundImage.grain');
+    opacity: 0.06;
+    pointer-events: none;
+    mix-blend-mode: overlay;
   }
 }
