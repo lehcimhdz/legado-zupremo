@@ -88,24 +88,24 @@ export function Marquee({
     <div
       aria-hidden="true"
       className={[
-        'relative overflow-hidden',
+        'relative overflow-x-hidden',
         isBand
           ? 'border-y border-brass-600/40 bg-brass text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.25),inset_0_-1px_0_rgba(0,0,0,0.25)]'
           : 'border-y border-brass/15 bg-ink-800/70 text-brass-300/80',
         className,
       ].join(' ')}
     >
-      <div className={`${trackClass} py-3`}>
+      <div className={`${trackClass} py-5`}>
         {[0, 1].map((dup) => (
           <div
             key={dup}
-            className="flex shrink-0 items-center gap-8 pr-8 text-xs font-bold uppercase tracking-[0.35em]"
+            className="flex shrink-0 items-center gap-10 pr-10 text-[0.78rem] font-bold uppercase leading-none tracking-[0.32em]"
           >
             {items.map((item, idx) => (
-              <div key={`${dup}-${idx}`} className="flex shrink-0 items-center gap-8">
-                <span className="whitespace-nowrap">{item}</span>
+              <div key={`${dup}-${idx}`} className="flex shrink-0 items-center gap-10">
+                <span className="whitespace-nowrap py-0.5">{item}</span>
                 <StarConcho
-                  className={`h-3.5 w-3.5 ${isBand ? 'text-ink/70' : 'text-brass-300/70'}`}
+                  className={`h-3.5 w-3.5 shrink-0 ${isBand ? 'text-ink/70' : 'text-brass-300/70'}`}
                 />
               </div>
             ))}

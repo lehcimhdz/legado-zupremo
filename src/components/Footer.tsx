@@ -2,6 +2,7 @@ import { Mail, MapPin } from 'lucide-react';
 import { SocialBar } from '@/components/SocialBar';
 import { Marquee } from '@/components/Marquee';
 import { StarConcho } from '@/components/Ornament';
+import { GithubIcon } from '@/components/icons';
 import { band, whatsappUrl } from '@/data/band';
 
 const QUICK_LINKS = [
@@ -108,9 +109,21 @@ export function Footer() {
           <p className="text-xs text-bone-200/55">
             © {year} {band.name}. Todos los derechos reservados.
           </p>
-          <p className="text-[10px] uppercase tracking-[0.3em] text-bone-200/40">
-            Hecho con orgullo en Tultitlán
-          </p>
+          <div className="flex flex-col items-center gap-1 sm:items-end">
+            <p className="text-[10px] uppercase tracking-[0.3em] text-bone-200/40">
+              Hecho con orgullo en Tultitlán
+            </p>
+            <a
+              href="https://github.com/lehcimhdz"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group ring-brass inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-[10px] uppercase tracking-[0.25em] text-bone-200/50 transition hover:text-brass-300"
+            >
+              <span>Sitio por</span>
+              <GithubIcon className="h-3.5 w-3.5 transition group-hover:scale-110" />
+              <span className="font-semibold normal-case tracking-normal">@lehcimhdz</span>
+            </a>
+          </div>
         </div>
       </div>
     </footer>
