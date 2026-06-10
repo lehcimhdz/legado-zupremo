@@ -58,7 +58,7 @@ export function EventsPlaceholder() {
           href="#booking"
           className="mt-8 inline-flex items-center justify-center gap-2 rounded-full bg-brass px-7 py-3 text-sm font-semibold uppercase tracking-wider text-ink transition hover:bg-brass-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brass"
         >
-          Solicitar booking
+          Solicitar fecha
         </a>
       </div>
     </section>
