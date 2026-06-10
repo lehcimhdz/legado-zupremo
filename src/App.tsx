@@ -3,16 +3,20 @@ import { Bio } from '@/components/Bio';
 import { VideosSection } from '@/components/VideosSection';
 import { EventsPlaceholder } from '@/components/EventsPlaceholder';
 import { Booking } from '@/components/Booking';
+import { Footer } from '@/components/Footer';
 
 function App() {
   return (
-    <main className="min-h-screen bg-ink text-bone">
-      <Hero />
-      <Bio />
-      <VideosSection />
-      <EventsPlaceholder />
-      <Booking />
-    </main>
+    <div className="flex min-h-screen flex-col bg-ink text-bone">
+      <main className="flex-1">
+        <Hero />
+        <Bio />
+        <VideosSection />
+        <EventsPlaceholder />
+        <Booking />
+      </main>
+      <Footer />
+    </div>
   );
 }
 
