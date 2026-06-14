@@ -1,7 +1,6 @@
 import { Mail, MapPin } from 'lucide-react';
 import { SocialBar } from '@/components/SocialBar';
 import { Marquee } from '@/components/Marquee';
-import { StarConcho } from '@/components/Ornament';
 import { GithubIcon } from '@/components/icons';
 import { band, whatsappUrl } from '@/data/band';
 
@@ -21,7 +20,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-brass/20 bg-ink-900">
       {/* Mega marquee de fondo decorativo */}
       <Marquee
-        items={['LEGADO ZUPREMO', '★', 'NORTEÑO', '★', 'TULTITLÁN', '★']}
+        items={['LEGADO ZUPREMO', 'NORTEÑO', 'TULTITLÁN']}
         variant="mega"
         speed="slow"
         className="-mt-10 select-none"
@@ -36,11 +35,15 @@ export function Footer() {
       <div className="relative mx-auto max-w-6xl px-6 pb-10 pt-4 sm:pt-8">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1.1fr]">
           <div>
-            <div className="flex items-center gap-2">
-              <StarConcho className="h-5 w-5 text-brass-300" />
-              <p className="font-display text-3xl tracking-wide text-brass-300">{band.name}</p>
-            </div>
-            <p className="mt-2 max-w-sm text-sm text-bone-200/70">
+            <img
+              src="/images/logo-dorado.webp"
+              alt={band.name}
+              width={220}
+              height={88}
+              loading="lazy"
+              className="h-14 w-auto select-none drop-shadow-[0_6px_20px_rgba(228,196,119,0.3)]"
+            />
+            <p className="mt-3 max-w-sm text-sm text-bone-200/70">
               Norteño desde {band.originShort}. Tocamos para la raza.
             </p>
             <SocialBar className="mt-6" size="sm" />

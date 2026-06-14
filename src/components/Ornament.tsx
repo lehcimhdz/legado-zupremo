@@ -1,27 +1,22 @@
-import type { SVGProps } from 'react';
+import type { ImgHTMLAttributes, SVGProps } from 'react';
 
-/** Estrella concho — adorno mexicano dorado para esquinas y separadores */
-export function StarConcho(props: SVGProps<SVGSVGElement>) {
+type LogoMarkProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> & {
+  tone?: 'gold' | 'dark';
+};
+
+/** Sello con el logo dorado de Legado Zupremo — usado como adorno y separador. */
+export function LogoMark({ tone = 'gold', className = '', style, ...props }: LogoMarkProps) {
+  const filter = tone === 'dark' ? 'brightness(0) opacity(0.75)' : undefined;
   return (
-    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
-      <circle cx="24" cy="24" r="22" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
-      <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="0.6" opacity="0.4" />
-      <g fill="currentColor">
-        <path d="M24 4 L26 18 L40 20 L28 26 L32 40 L24 32 L16 40 L20 26 L8 20 L22 18 Z" />
-        <circle cx="24" cy="24" r="2.4" />
-      </g>
-      {/* puntos decorativos */}
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-        <circle
-          key={deg}
-          cx={24 + Math.cos((deg * Math.PI) / 180) * 20}
-          cy={24 + Math.sin((deg * Math.PI) / 180) * 20}
-          r="0.9"
-          fill="currentColor"
-          opacity="0.7"
-        />
-      ))}
-    </svg>
+    <img
+      src="/images/logo-dorado.webp"
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      className={`select-none object-contain ${className}`}
+      style={filter ? { filter, ...style } : style}
+      {...props}
+    />
   );
 }
 

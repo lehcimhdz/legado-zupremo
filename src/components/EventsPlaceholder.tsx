@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarCheck, MessageCircle, Sparkles } from 'lucide-react';
-import { CornerOrnament, RibbonLine, StarConcho } from '@/components/Ornament';
+import { CornerOrnament, LogoMark, RibbonLine } from '@/components/Ornament';
 import { events } from '@/data/events';
 import { band, whatsappUrl } from '@/data/band';
 
@@ -76,9 +76,8 @@ export function EventsPlaceholder() {
         aria-hidden="true"
         className="dot-grid-bg pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_30%,transparent_85%)]"
       />
-      <StarConcho
-        aria-hidden="true"
-        className={`pointer-events-none absolute -left-28 -bottom-20 h-[24rem] w-[24rem] text-brass-300/[0.05] ${prefersReducedMotion ? '' : 'animate-spin-reverse'}`}
+      <LogoMark
+        className="pointer-events-none absolute -left-28 -bottom-20 h-[24rem] w-[24rem] opacity-[0.06]"
       />
 
       <div className="relative mx-auto max-w-5xl">
@@ -89,9 +88,7 @@ export function EventsPlaceholder() {
           </p>
           <div className="mt-3 flex items-center justify-center gap-3 text-brass-300/70">
             <RibbonLine className="h-2 w-16" />
-            <StarConcho
-              className={`h-5 w-5 ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
-            />
+            <LogoMark className="h-6 w-6" />
             <RibbonLine className="h-2 w-16" />
           </div>
           <h2
@@ -159,9 +156,7 @@ export function EventsPlaceholder() {
                 ))}
               </div>
 
-              <StarConcho
-                className={`h-14 w-14 text-brass-300 ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
-              />
+              <LogoMark className="h-16 w-16" />
               <p className="mt-4 font-display text-3xl tracking-[0.2em] text-brass-300">
                 APARTA
               </p>

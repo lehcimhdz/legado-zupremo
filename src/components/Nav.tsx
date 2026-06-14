@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { StarConcho } from '@/components/Ornament';
 import { band } from '@/data/band';
 
 type NavLink = { id: string; label: string };
@@ -79,10 +78,16 @@ export function Nav() {
         >
           <a
             href="#inicio"
-            className="group inline-flex items-center gap-2 font-display text-2xl leading-none tracking-wide text-bone transition hover:text-brass-300"
+            aria-label={band.name}
+            className="group inline-flex items-center transition hover:opacity-90"
           >
-            <StarConcho className="h-5 w-5 text-brass-300 transition-transform duration-700 group-hover:rotate-180" />
-            <span>{band.name}</span>
+            <img
+              src="/images/logo-dorado.webp"
+              alt={band.name}
+              width={180}
+              height={72}
+              className="h-10 w-auto select-none drop-shadow-[0_4px_18px_rgba(228,196,119,0.35)] transition-transform duration-700 group-hover:scale-[1.03] sm:h-11"
+            />
           </a>
 
           <ul className="hidden items-center gap-1 md:flex">

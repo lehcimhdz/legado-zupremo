@@ -4,7 +4,7 @@ import { ChevronDown, Play } from 'lucide-react';
 import { YoutubeIcon } from '@/components/icons';
 import { SplitText } from '@/components/SplitText';
 import { Marquee } from '@/components/Marquee';
-import { RibbonLine, SoundWaves, StarConcho } from '@/components/Ornament';
+import { LogoMark, RibbonLine, SoundWaves } from '@/components/Ornament';
 import { band } from '@/data/band';
 
 const TICKER = [
@@ -50,6 +50,16 @@ export function Hero() {
       ref={sectionRef}
       className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden bg-norteno-gradient pt-28"
     >
+      {/* Foto grupal de fondo — desaturada, opacity baja, con mask suave */}
+      <img
+        aria-hidden="true"
+        src="/images/banda-cover.webp"
+        alt=""
+        loading="eager"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full select-none object-cover object-center opacity-25 mix-blend-luminosity [mask-image:radial-gradient(ellipse_70%_60%_at_50%_45%,#000_30%,transparent_85%)]"
+      />
+
       {/* Spotlight que sigue el cursor */}
       <div
         aria-hidden="true"
@@ -93,9 +103,7 @@ export function Hero() {
         className="pointer-events-none absolute right-6 top-28 hidden md:block lg:right-12"
       >
         <div className="relative h-28 w-28 lg:h-36 lg:w-36">
-          <StarConcho
-            className={`h-full w-full text-brass-300/30 ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
-          />
+          <LogoMark className="h-full w-full opacity-30" />
           <div className="absolute inset-0 flex items-center justify-center">
             <p className="font-display text-[10px] tracking-[0.45em] text-brass-300/60">
               EST · MX
@@ -149,9 +157,7 @@ export function Hero() {
           className="mt-6 flex items-center justify-center gap-4 text-brass-300/80"
         >
           <RibbonLine className="h-2 w-24 sm:w-32" />
-          <StarConcho
-            className={`h-6 w-6 text-brass-300 ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
-          />
+          <LogoMark className="h-7 w-7" />
           <RibbonLine className="h-2 w-24 sm:w-32" />
         </motion.div>
 

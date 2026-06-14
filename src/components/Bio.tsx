@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { CornerOrnament, StarConcho } from '@/components/Ornament';
+import { CornerOrnament, LogoMark } from '@/components/Ornament';
 import { band } from '@/data/band';
 
 type Pillar = { kicker: string; title: string; body: string };
@@ -43,10 +43,9 @@ export function Bio() {
         className="dot-grid-bg pointer-events-none absolute inset-0 opacity-25 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_50%,#000_30%,transparent_85%)]"
       />
 
-      {/* Concho gigante decorativo de fondo */}
-      <StarConcho
-        aria-hidden="true"
-        className={`pointer-events-none absolute -right-32 -top-24 h-[28rem] w-[28rem] text-brass-300/[0.06] ${prefersReducedMotion ? '' : 'animate-spin-slow'}`}
+      {/* Logo gigante decorativo de fondo */}
+      <LogoMark
+        className="pointer-events-none absolute -right-32 -top-24 h-[28rem] w-[28rem] opacity-[0.07]"
       />
 
       <div className="relative mx-auto grid max-w-6xl gap-14 md:grid-cols-[1.1fr_1fr] md:items-start md:gap-20">
