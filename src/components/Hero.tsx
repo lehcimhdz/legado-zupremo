@@ -50,14 +50,16 @@ export function Hero() {
       ref={sectionRef}
       className="relative isolate flex min-h-screen flex-col justify-between overflow-hidden bg-norteno-gradient pt-28"
     >
-      {/* Foto grupal de fondo — desaturada, opacity baja, con mask suave */}
+      {/* Foto grupal de fondo — solo en desktop, desaturada y muy tenue para que
+          no compita con el lettering. En móvil compete con el título y se siente
+          saturado, así que se oculta. */}
       <img
         aria-hidden="true"
         src="/images/banda-cover.webp"
         alt=""
         loading="eager"
         decoding="async"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full select-none object-cover object-center opacity-[0.16] mix-blend-luminosity [mask-image:radial-gradient(ellipse_65%_55%_at_50%_42%,#000_25%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 -z-20 hidden h-full w-full select-none object-cover object-[center_28%] opacity-[0.12] mix-blend-luminosity [mask-image:radial-gradient(ellipse_60%_50%_at_50%_42%,#000_22%,transparent_78%)] sm:block"
       />
 
       {/* Spotlight que sigue el cursor */}
@@ -138,7 +140,7 @@ export function Hero() {
             text="ZUPREMO"
             delay={0.45}
             stagger={0.05}
-            className="block bg-gradient-to-b from-brass-200 via-brass-300 to-brass-600 bg-clip-text text-transparent"
+            className="block bg-gradient-to-b from-brass-200 via-brass-300 to-brass-400 bg-clip-text text-transparent drop-shadow-[0_2px_18px_rgba(228,196,119,0.35)]"
           />
         </h1>
 
