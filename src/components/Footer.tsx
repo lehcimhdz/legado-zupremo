@@ -20,7 +20,7 @@ export function Footer() {
     <footer className="relative overflow-hidden border-t border-brass/20 bg-ink-900">
       {/* Mega marquee de fondo decorativo */}
       <Marquee
-        items={['LEGADO ZUPREMO', 'NORTEÑO', 'TULTITLÁN']}
+        items={['LEGADO ZUPREMO ·', 'NORTEÑO ·', 'TULTITLÁN ·']}
         variant="mega"
         speed="slow"
         className="-mt-10 select-none"

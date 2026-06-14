@@ -20,6 +20,38 @@ export function LogoMark({ tone = 'gold', className = '', style, ...props }: Log
   );
 }
 
+/**
+ * Concho mini ornamental — rombo geométrico con anillo de puntos.
+ * Pensado para tamaños chicos (16–32px) donde el LogoMark wordmark
+ * pierde legibilidad. Usa currentColor para teñirse vía className.
+ */
+export function MiniConcho({ className = '', ...props }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <circle cx="12" cy="12" r="10.5" stroke="currentColor" strokeWidth="0.6" opacity="0.45" />
+      <circle cx="12" cy="12" r="6.5" stroke="currentColor" strokeWidth="0.4" opacity="0.35" />
+      <path d="M12 4 L18 12 L12 20 L6 12 Z" fill="currentColor" />
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+      {[0, 90, 180, 270].map((deg) => (
+        <circle
+          key={deg}
+          cx={12 + Math.cos((deg * Math.PI) / 180) * 9.5}
+          cy={12 + Math.sin((deg * Math.PI) / 180) * 9.5}
+          r="0.7"
+          fill="currentColor"
+          opacity="0.85"
+        />
+      ))}
+    </svg>
+  );
+}
+
 /** Cinta/banda dorada — separador decorativo con punta */
 export function RibbonLine(props: SVGProps<SVGSVGElement>) {
   return (

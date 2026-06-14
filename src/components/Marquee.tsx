@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion';
-import { LogoMark } from '@/components/Ornament';
+import { MiniConcho } from '@/components/Ornament';
 
 type Props = {
   items: string[];
@@ -104,9 +104,8 @@ export function Marquee({
             {items.map((item, idx) => (
               <div key={`${dup}-${idx}`} className="flex shrink-0 items-center gap-10">
                 <span className="whitespace-nowrap">{item}</span>
-                <LogoMark
-                  tone={isBand ? 'dark' : 'gold'}
-                  className={`h-4 w-4 shrink-0 ${isBand ? '' : 'opacity-70'}`}
+                <MiniConcho
+                  className={`h-3.5 w-3.5 shrink-0 ${isBand ? 'text-ink/70' : 'text-brass-300/70'}`}
                 />
               </div>
             ))}

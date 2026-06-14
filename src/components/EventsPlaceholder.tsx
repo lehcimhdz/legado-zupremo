@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarCheck, MessageCircle, Sparkles } from 'lucide-react';
-import { CornerOrnament, LogoMark, RibbonLine } from '@/components/Ornament';
+import { CornerOrnament, LogoMark, MiniConcho, RibbonLine } from '@/components/Ornament';
 import { events } from '@/data/events';
 import { band, whatsappUrl } from '@/data/band';
 
@@ -88,7 +88,7 @@ export function EventsPlaceholder() {
           </p>
           <div className="mt-3 flex items-center justify-center gap-3 text-brass-300/70">
             <RibbonLine className="h-2 w-16" />
-            <LogoMark className="h-6 w-6" />
+            <MiniConcho className="h-5 w-5" />
             <RibbonLine className="h-2 w-16" />
           </div>
           <h2

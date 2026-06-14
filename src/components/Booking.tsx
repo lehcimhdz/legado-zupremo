@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Check, Copy, Mail, MapPin, Send } from 'lucide-react';
 import { YoutubeIcon } from '@/components/icons';
-import { CornerOrnament, LogoMark, RibbonLine } from '@/components/Ornament';
+import { CornerOrnament, MiniConcho, RibbonLine } from '@/components/Ornament';
 import { band, whatsappUrl } from '@/data/band';
 import { buildMailto, type FormState } from '@/lib/mailto';
 
@@ -69,7 +69,7 @@ export function Booking() {
           </p>
           <div className="mt-3 flex items-center justify-center gap-3 text-brass-300/70">
             <RibbonLine className="h-2 w-16" />
-            <LogoMark className="h-6 w-6" />
+            <MiniConcho className="h-5 w-5" />
             <RibbonLine className="h-2 w-16" />
           </div>
           <h2

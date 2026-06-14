@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Music2, Waves, Layers, Mic2, type LucideIcon } from 'lucide-react';
-import { CornerOrnament, LogoMark, RibbonLine } from '@/components/Ornament';
+import { CornerOrnament, MiniConcho, RibbonLine } from '@/components/Ornament';
 
 type Card = {
   icon: LucideIcon;
@@ -62,7 +62,7 @@ export function Repertorio() {
           </p>
           <div className="mt-3 flex items-center justify-center gap-3 text-brass-300/70">
             <RibbonLine className="h-2 w-16" />
-            <LogoMark className="h-6 w-6" />
+            <MiniConcho className="h-5 w-5" />
             <RibbonLine className="h-2 w-16" />
           </div>
           <h2
@@ -112,7 +112,7 @@ export function Repertorio() {
                   <span className="font-display text-xs uppercase tracking-[0.35em] text-brass-300/70">
                     Carta {card.label}
                   </span>
-                  <LogoMark className="h-4 w-4 opacity-60" />
+                  <MiniConcho className="h-4 w-4 text-brass-300/60" />
                 </div>
 
                 {/* Icono enmarcado */}

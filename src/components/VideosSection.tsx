@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { VideoCard } from '@/components/VideoCard';
-import { LogoMark, RibbonLine } from '@/components/Ornament';
+import { MiniConcho, RibbonLine } from '@/components/Ornament';
 import { Marquee } from '@/components/Marquee';
 import { band } from '@/data/band';
 import { videos } from '@/data/videos';
@@ -29,7 +29,7 @@ export function VideosSection() {
             <p className="text-xs font-medium uppercase tracking-[0.4em] text-brass-300">Videos</p>
             <div className="mt-3 flex items-center gap-3 text-brass-300/70">
               <RibbonLine className="h-2 w-16" />
-              <LogoMark className="h-6 w-6" />
+              <MiniConcho className="h-5 w-5" />
             </div>
             <h2
               aria-label="Lo último en el canal"

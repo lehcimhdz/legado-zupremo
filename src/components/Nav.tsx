@@ -31,18 +31,29 @@ export function Nav() {
     );
     if (sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActive(visible.target.id);
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.5, 0.9] },
-    );
-
-    for (const s of sections) observer.observe(s);
-    return () => observer.disconnect();
+    const onScroll = () => {
+      // Línea de "cursor" un poco abajo del nav fijo.
+      const probe = window.scrollY + window.innerHeight * 0.3;
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (nearBottom) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+      let current = '';
+      for (const s of sections) {
+        if (s.offsetTop <= probe) current = s.id;
+        else break;
+      }
+      setActive(current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   useEffect(() => {
