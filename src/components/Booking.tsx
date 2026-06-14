@@ -1,12 +1,7 @@
-import { useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Check, Copy, Mail, MapPin, Send } from 'lucide-react';
-import { YoutubeIcon } from '@/components/icons';
+import { MapPin } from 'lucide-react';
 import { CornerOrnament, MiniConcho, RibbonLine } from '@/components/Ornament';
-import { band, whatsappUrl } from '@/data/band';
-import { buildMailto, type FormState } from '@/lib/mailto';
-
-const empty: FormState = { name: '', event: '', date: '', city: '', message: '' };
+import { band, bookingWhatsappUrl } from '@/data/band';
 
 function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -17,35 +12,8 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export function Booking() {
-  const [form, setForm] = useState<FormState>(empty);
-  const [sent, setSent] = useState(false);
-  const [copied, setCopied] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-
-  const update =
-    (key: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setForm((prev) => ({ ...prev, [key]: e.target.value }));
-
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    window.location.href = buildMailto(form);
-    setSent(true);
-  };
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(band.bookingEmail);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      /* clipboard unavailable; ignore */
-    }
-  };
-
-  const inputClasses =
-    'peer block w-full rounded-md border border-brass/30 bg-ink/70 px-3 py-2.5 text-sm text-bone placeholder:text-bone-200/40 transition focus:border-brass-300 focus:outline-none focus:ring-2 focus:ring-brass-300/40';
-
-  const wa = whatsappUrl(`Hola Legado Zupremo, los contacto por una posible fecha.`);
+  const href = bookingWhatsappUrl();
 
   return (
     <section
@@ -54,7 +22,7 @@ export function Booking() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(184,92,31,0.14),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,211,102,0.10),transparent_55%)]"
       />
       <div aria-hidden="true" className="grain-overlay pointer-events-none absolute inset-0" />
       <div
@@ -62,8 +30,8 @@ export function Booking() {
         className="halftone-bg pointer-events-none absolute inset-0 opacity-20 [mask-image:radial-gradient(ellipse_70%_80%_at_50%_50%,#000_30%,transparent_90%)]"
       />
 
-      <div className="relative mx-auto max-w-6xl">
-        <div className="mx-auto max-w-2xl text-center">
+      <div className="relative mx-auto max-w-3xl">
+        <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
             Contrataciones
           </p>
@@ -81,243 +49,50 @@ export function Booking() {
               a tu evento
             </span>
           </h2>
-          <p className="mt-4 text-pretty text-bone-200/80">
-            Cuéntanos los detalles. Respondemos personalmente y armamos una propuesta a la medida.
+          <p className="mt-5 text-pretty text-bone-200/80 sm:text-lg">
+            Escríbenos por WhatsApp con los detalles del evento. Te respondemos personalmente.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-[1fr_1.2fr] md:gap-12">
-          {/* Canales directos */}
-          <motion.aside
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6 }}
-            className="relative overflow-hidden rounded-2xl border border-brass/25 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-6 shadow-deep sm:p-8"
-          >
-            <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
-            <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
-            <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
-            <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
+        <motion.div
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.6 }}
+          className="relative mx-auto mt-12 max-w-xl rounded-3xl border border-brass/30 bg-gradient-to-br from-leather-700/80 via-leather-800/90 to-ink-800 p-8 shadow-deep sm:p-10"
+        >
+          <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-brass-300/70" />
+          <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-5 w-5 -scale-x-100 text-brass-300/70" />
+          <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-5 w-5 -scale-y-100 text-brass-300/70" />
+          <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-5 w-5 -scale-100 text-brass-300/70" />
 
-            <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
-              Canales directos
+          <div className="flex flex-col items-center text-center">
+            <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] ring-1 ring-[#25D366]/40">
+              <WhatsAppIcon className="h-8 w-8" />
+            </span>
+            <p className="mt-5 font-display text-2xl tracking-wide text-bone sm:text-3xl">
+              Mándanos un mensaje
             </p>
-            <h3 className="mt-3 font-display text-3xl tracking-wide text-bone">
-              ¿Prisa? Escríbenos
-            </h3>
-            <p className="mt-3 text-sm text-bone-200/80">
-              Si prefieres no llenar el formulario, estos son los canales por los que respondemos
-              más rápido.
+            <p className="mt-3 text-sm text-bone-200/75 sm:text-base">
+              Cuéntanos del evento: fecha, lugar y duración. Armamos propuesta a la medida.
             </p>
 
-            <ul className="mt-6 space-y-3">
-              {wa && (
-                <li>
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group ring-brass flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
-                  >
-                    <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366]/15 text-[#25D366] transition group-hover:bg-[#25D366]/25">
-                      <WhatsAppIcon className="h-4 w-4" />
-                    </span>
-                    <span className="flex-1">WhatsApp directo</span>
-                    <span className="text-xs text-bone-200/60 transition group-hover:text-brass-300">
-                      Abrir →
-                    </span>
-                  </a>
-                </li>
-              )}
-              <li>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="group ring-brass flex w-full items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-left text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
-                >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brass-300/15 text-brass-300 transition group-hover:bg-brass-300/25">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <span className="flex-1 font-mono text-xs sm:text-sm">{band.bookingEmail}</span>
-                  {copied ? (
-                    <span className="flex items-center gap-1 text-xs font-semibold text-brass-300">
-                      <Check className="h-3 w-3" aria-hidden="true" /> copiado
-                    </span>
-                  ) : (
-                    <Copy
-                      className="h-4 w-4 text-bone-200/60 transition group-hover:text-brass-300"
-                      aria-label="Copiar correo"
-                    />
-                  )}
-                </button>
-              </li>
-              <li>
-                <a
-                  href={band.social.youtube}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group ring-brass flex items-center gap-3 rounded-lg border border-brass/20 bg-ink/60 px-4 py-3 text-sm text-bone transition hover:border-brass-300 hover:bg-ink hover:shadow-brass-rim"
-                >
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-bone/10 text-bone transition group-hover:bg-bone/20">
-                    <YoutubeIcon className="h-4 w-4" />
-                  </span>
-                  <span className="flex-1">YouTube · @LegadoZupremo</span>
-                  <span className="text-xs text-bone-200/60 transition group-hover:text-brass-300">
-                    Visitar →
-                  </span>
-                </a>
-              </li>
-            </ul>
-
-            <div className="mt-6 flex items-center gap-2 rounded-lg border border-brass/15 bg-ink/40 px-3 py-2 text-xs text-bone-200/70">
-              <MapPin className="h-4 w-4 flex-none text-brass-300" aria-hidden="true" />
-              <span>
-                Basados en {band.originShort}. Disponibles para fechas en el centro del país.
-              </span>
-            </div>
-          </motion.aside>
-
-          {/* Form o confirmación */}
-          {sent ? (
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.95 }}
-              animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5 }}
-              className="relative flex flex-col items-start justify-center overflow-hidden rounded-2xl border border-brass/30 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-8 shadow-deep sm:p-10"
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shine-button ring-brass group mt-7 inline-flex items-center justify-center gap-3 rounded-full bg-[#25D366] px-8 py-4 text-sm font-bold uppercase tracking-[0.22em] text-ink shadow-[0_14px_36px_-10px_rgba(37,211,102,0.7)] transition hover:bg-[#1ebe57] hover:shadow-[0_18px_44px_-12px_rgba(37,211,102,0.9)] sm:text-base"
             >
-              <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
+              <WhatsAppIcon className="h-5 w-5 transition group-hover:scale-110" />
+              Contactar por WhatsApp
+            </a>
 
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-brass/40 bg-ink/60 text-brass-300 shadow-brass-glow">
-                <Check className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <h3 className="mt-4 font-display text-3xl tracking-wide text-bone">
-                Abrimos tu correo
-              </h3>
-              <p className="mt-3 text-sm text-bone-200/80">
-                Si tu cliente no abrió la ventana, escríbenos directamente a{' '}
-                <a
-                  href={`mailto:${band.bookingEmail}`}
-                  className="text-brass-300 underline-offset-2 hover:underline"
-                >
-                  {band.bookingEmail}
-                </a>
-                . Te contestamos personalmente.
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setForm(empty);
-                  setSent(false);
-                }}
-                className="ring-brass mt-6 inline-flex items-center gap-2 rounded-full border border-brass/40 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-bone transition hover:border-brass-300 hover:bg-brass/10"
-              >
-                Enviar otro mensaje
-              </button>
-            </motion.div>
-          ) : (
-            <motion.form
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              onSubmit={onSubmit}
-              className="relative overflow-hidden rounded-2xl border border-brass/25 bg-gradient-to-br from-leather-700/70 via-leather-800/85 to-ink-800 p-6 shadow-deep sm:p-8"
-            >
-              <CornerOrnament className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute right-3 top-3 h-4 w-4 -scale-x-100 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute bottom-3 left-3 h-4 w-4 -scale-y-100 text-brass-300/70" />
-              <CornerOrnament className="pointer-events-none absolute bottom-3 right-3 h-4 w-4 -scale-100 text-brass-300/70" />
-
-              <p className="text-xs font-semibold uppercase tracking-eyebrow text-brass-300">
-                Formulario
-              </p>
-              <h3 className="mt-3 font-display text-3xl tracking-wide text-bone">
-                Cuéntanos del evento
-              </h3>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <label className="sm:col-span-1">
-                  <span className="mb-1 block text-[10px] uppercase tracking-[0.25em] text-brass-300">
-                    Nombre
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={update('name')}
-                    className={inputClasses}
-                    placeholder="Tu nombre"
-                  />
-                </label>
-                <label className="sm:col-span-1">
-                  <span className="mb-1 block text-[10px] uppercase tracking-[0.25em] text-brass-300">
-                    Tipo de evento
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={form.event}
-                    onChange={update('event')}
-                    className={inputClasses}
-                    placeholder="Boda, XV años, fiesta patronal…"
-                  />
-                </label>
-                <label className="sm:col-span-1">
-                  <span className="mb-1 block text-[10px] uppercase tracking-[0.25em] text-brass-300">
-                    Fecha tentativa
-                  </span>
-                  <input
-                    type="date"
-                    value={form.date}
-                    onChange={update('date')}
-                    className={inputClasses}
-                  />
-                </label>
-                <label className="sm:col-span-1">
-                  <span className="mb-1 block text-[10px] uppercase tracking-[0.25em] text-brass-300">
-                    Ciudad
-                  </span>
-                  <input
-                    type="text"
-                    required
-                    value={form.city}
-                    onChange={update('city')}
-                    className={inputClasses}
-                    placeholder="Ciudad o municipio"
-                  />
-                </label>
-                <label className="sm:col-span-2">
-                  <span className="mb-1 block text-[10px] uppercase tracking-[0.25em] text-brass-300">
-                    Mensaje
-                  </span>
-                  <textarea
-                    rows={5}
-                    required
-                    value={form.message}
-                    onChange={update('message')}
-                    className={inputClasses}
-                    placeholder="Cuéntanos del evento, horario, duración deseada, etc."
-                  />
-                </label>
-                <button
-                  type="submit"
-                  className="shine-button ring-brass group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-7 py-3 text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_12px_30px_-10px_rgba(228,196,119,0.7)] transition hover:shadow-[0_18px_40px_-12px_rgba(228,196,119,0.9)] sm:col-span-2"
-                >
-                  <Send
-                    className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                  Enviar correo
-                </button>
-              </div>
-            </motion.form>
-          )}
-        </div>
+            <p className="mt-6 flex items-center gap-2 text-xs text-bone-200/55">
+              <MapPin className="h-3.5 w-3.5 text-brass-300" aria-hidden="true" />
+              Respondemos personalmente · {band.originShort}
+            </p>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,31 +1,30 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Booking } from '@/components/Booking';
-import { band } from '@/data/band';
+import { band, BOOKING_MESSAGE } from '@/data/band';
 
 describe('Booking', () => {
-  it('renders the section heading and direct-channels aside', () => {
+  it('renders the booking heading', () => {
     render(<Booking />);
     expect(
       screen.getByRole('heading', { level: 2, name: /llévate al grupo/i }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: /escríbenos/i })).toBeInTheDocument();
   });
 
-  it('exposes the booking email as a click-to-copy button', () => {
+  it('exposes a single WhatsApp CTA pointing to wa.me with the booking message', () => {
     render(<Booking />);
-    const copyBtn = screen.getByRole('button', { name: new RegExp(band.bookingEmail) });
-    expect(copyBtn).toBeInTheDocument();
+    const cta = screen.getByRole('link', { name: /contactar por whatsapp/i });
+    const href = cta.getAttribute('href') ?? '';
+    expect(href.startsWith(`https://wa.me/${band.whatsappNumber}`)).toBe(true);
+    expect(href).toContain(encodeURIComponent(BOOKING_MESSAGE));
+    expect(cta).toHaveAttribute('target', '_blank');
+    expect(cta).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
-  it('renders the full booking form with all required fields', () => {
+  it('does not render a contact form or email channel', () => {
     render(<Booking />);
-    expect(
-      screen.getByRole('heading', { level: 3, name: /cuéntanos del evento/i }),
-    ).toBeInTheDocument();
-    for (const label of [/nombre/i, /tipo de evento/i, /ciudad/i, /mensaje/i]) {
-      expect(screen.getByLabelText(label)).toBeRequired();
-    }
-    expect(screen.getByRole('button', { name: /enviar correo/i })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByText(/mailto:/i)).toBeNull();
+    expect(screen.queryByText(/@legadozupremo/i)).toBeNull();
   });
 });

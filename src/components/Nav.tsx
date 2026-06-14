@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { band } from '@/data/band';
+import { band, bookingWhatsappUrl } from '@/data/band';
 
 type NavLink = { id: string; label: string };
 
@@ -129,7 +129,9 @@ export function Nav() {
           </ul>
 
           <a
-            href="#booking"
+            href={bookingWhatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
             className="shine-button ring-brass hidden rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-5 py-2 text-xs font-bold uppercase tracking-[0.2em] text-ink shadow-[0_8px_24px_-10px_rgba(228,196,119,0.7)] transition hover:shadow-[0_12px_30px_-10px_rgba(228,196,119,0.9)] md:inline-flex"
           >
             Contrátanos
@@ -182,11 +184,13 @@ export function Nav() {
           </ul>
 
           <a
-            href="#booking"
-            onClick={closeAnd('booking')}
+            href={bookingWhatsappUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
             className="shine-button mt-8 inline-flex items-center justify-center rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_10px_30px_-10px_rgba(228,196,119,0.7)]"
           >
-            Solicitar fecha
+            Apartar por WhatsApp
           </a>
         </div>
       )}

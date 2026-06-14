@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Nav } from '@/components/Nav';
+import { band } from '@/data/band';
 
 describe('Nav', () => {
   it('renders the brand link and all primary anchors', () => {
@@ -13,10 +14,14 @@ describe('Nav', () => {
     }
   });
 
-  it('exposes a primary booking CTA in the nav', () => {
+  it('exposes a primary WhatsApp CTA in the nav', () => {
     render(<Nav />);
     const ctas = screen.getAllByRole('link', { name: /contrátanos/i });
-    expect(ctas.some((el) => el.getAttribute('href') === '#booking')).toBe(true);
+    expect(
+      ctas.some((el) =>
+        (el.getAttribute('href') ?? '').startsWith(`https://wa.me/${band.whatsappNumber}`),
+      ),
+    ).toBe(true);
   });
 
   it('exposes a skip-to-content link as the first focusable element', () => {

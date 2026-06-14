@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { whatsappUrl } from '@/data/band';
+import { bookingWhatsappUrl } from '@/data/band';
 
 function WhatsAppGlyph(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -13,19 +13,14 @@ function WhatsAppGlyph(props: React.SVGProps<SVGSVGElement>) {
 export function WhatsAppFab() {
   const [visible, setVisible] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-  const href = whatsappUrl(
-    'Hola Legado Zupremo, los contacto por una posible fecha. ¿Tienen disponibilidad?',
-  );
+  const href = bookingWhatsappUrl();
 
   useEffect(() => {
-    if (!href) return;
     const onScroll = () => setVisible(window.scrollY > 320);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [href]);
-
-  if (!href) return null;
+  }, []);
 
   const motionProps = prefersReducedMotion
     ? { initial: false, animate: false, exit: undefined }

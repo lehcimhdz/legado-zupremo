@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { CalendarCheck, MessageCircle, Sparkles } from 'lucide-react';
 import { CornerOrnament, LogoMark, MiniConcho, RibbonLine } from '@/components/Ornament';
 import { events } from '@/data/events';
-import { band, whatsappUrl } from '@/data/band';
+import { band, bookingWhatsappUrl } from '@/data/band';
 
 const PILLARS = [
   {
@@ -24,7 +24,7 @@ const PILLARS = [
 
 export function EventsPlaceholder() {
   const prefersReducedMotion = useReducedMotion();
-  const wa = whatsappUrl('Hola Legado Zupremo, me interesa apartar fecha para mi evento.');
+  const wa = bookingWhatsappUrl();
 
   if (events.length > 0) {
     return (
@@ -196,23 +196,15 @@ export function EventsPlaceholder() {
                 })}
               </ul>
 
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="mt-7">
                 <a
-                  href="#booking"
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="shine-button ring-brass inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brass-300 to-brass-500 px-7 py-3 text-sm font-bold uppercase tracking-[0.2em] text-ink shadow-[0_10px_30px_-10px_rgba(228,196,119,0.7)] transition hover:shadow-[0_14px_36px_-10px_rgba(228,196,119,0.9)]"
                 >
-                  Solicitar fecha
+                  Apartar por WhatsApp
                 </a>
-                {wa && (
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ring-brass inline-flex items-center justify-center gap-2 rounded-full border border-brass/50 bg-ink/40 px-6 py-3 text-sm font-bold uppercase tracking-[0.2em] text-bone backdrop-blur transition hover:border-brass-300 hover:bg-brass/10"
-                  >
-                    WhatsApp directo
-                  </a>
-                )}
               </div>
 
               <p className="mt-5 text-xs text-bone-200/55">

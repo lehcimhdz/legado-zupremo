@@ -1,8 +1,8 @@
-import { Mail, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { SocialBar } from '@/components/SocialBar';
 import { Marquee } from '@/components/Marquee';
 import { GithubIcon } from '@/components/icons';
-import { band, whatsappUrl } from '@/data/band';
+import { band, bookingWhatsappUrl } from '@/data/band';
 
 const QUICK_LINKS = [
   { id: 'bio', label: 'La banda' },
@@ -14,7 +14,7 @@ const QUICK_LINKS = [
 
 export function Footer() {
   const year = new Date().getFullYear();
-  const wa = whatsappUrl('Hola Legado Zupremo, los contacto por una posible fecha.');
+  const wa = bookingWhatsappUrl();
 
   return (
     <footer className="relative overflow-hidden border-t border-brass/20 bg-ink-900">
@@ -74,32 +74,21 @@ export function Footer() {
             </p>
             <ul className="mt-4 space-y-3 text-sm text-bone-200/80">
               <li className="flex items-start gap-2">
-                <Mail className="mt-0.5 h-4 w-4 flex-none text-brass-300" aria-hidden="true" />
-                <a
-                  href={`mailto:${band.bookingEmail}`}
-                  className="break-all transition hover:text-brass-300"
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 inline-flex h-4 w-4 flex-none items-center justify-center text-[#25D366]"
                 >
-                  {band.bookingEmail}
+                  ●
+                </span>
+                <a
+                  href={wa}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-brass-300"
+                >
+                  WhatsApp directo
                 </a>
               </li>
-              {wa && (
-                <li className="flex items-start gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="mt-0.5 inline-flex h-4 w-4 flex-none items-center justify-center text-[#25D366]"
-                  >
-                    ●
-                  </span>
-                  <a
-                    href={wa}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition hover:text-brass-300"
-                  >
-                    WhatsApp directo
-                  </a>
-                </li>
-              )}
               <li className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 flex-none text-brass-300" aria-hidden="true" />
                 {band.originShort}

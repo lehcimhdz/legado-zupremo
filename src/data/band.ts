@@ -14,8 +14,7 @@ export type BandInfo = {
   originShort: string;
   description: string[];
   social: SocialLinks;
-  bookingEmail: string;
-  whatsappNumber: string | null;
+  whatsappNumber: string;
 };
 
 const FACEBOOK_URL = import.meta.env.VITE_FACEBOOK_URL ?? 'https://www.facebook.com/legadozupremo';
@@ -26,9 +25,7 @@ const INSTAGRAM_URL = import.meta.env.VITE_INSTAGRAM_URL ?? null;
 const TIKTOK_URL = import.meta.env.VITE_TIKTOK_URL ?? null;
 const SPOTIFY_URL = import.meta.env.VITE_SPOTIFY_URL ?? null;
 
-const BOOKING_EMAIL = import.meta.env.VITE_BOOKING_EMAIL ?? 'contacto@legadozupremo.mx';
-
-const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
+const WHATSAPP_NUMBER = (import.meta.env.VITE_WHATSAPP_NUMBER ?? '525641968174').replace(/\D/g, '');
 
 export const band: BandInfo = {
   name: 'Legado Zupremo',
@@ -54,11 +51,13 @@ export const band: BandInfo = {
     tiktok: TIKTOK_URL,
     spotify: SPOTIFY_URL,
   },
-  bookingEmail: BOOKING_EMAIL,
-  whatsappNumber: WHATSAPP_NUMBER || null,
+  whatsappNumber: WHATSAPP_NUMBER,
 };
 
-export const whatsappUrl = (message: string): string | null => {
-  if (!band.whatsappNumber) return null;
-  return `https://wa.me/${band.whatsappNumber}?text=${encodeURIComponent(message)}`;
-};
+export const whatsappUrl = (message: string): string =>
+  `https://wa.me/${band.whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+export const BOOKING_MESSAGE =
+  'Hola, estoy interesado en contratar a Legado Zupremo para un evento. ¿Tienen disponibilidad?';
+
+export const bookingWhatsappUrl = (): string => whatsappUrl(BOOKING_MESSAGE);
